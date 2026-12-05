@@ -31,7 +31,6 @@ erro na certa. Aqui a lista é a fonte; o widget é gerado a partir dela.
 | `bloggermercadolivre.js` | O widget final (HTML + CSS + JS em um arquivo). É isto que vai para o Blogger. |
 | `listalinks.txt` | A fonte da verdade: os links curtos de afiliado (`meli.la/...`). **Local, fora do git** — crie o seu. |
 | `scripts/extrair_destaques.js` | Abre cada link no Chromium e lê o anúncio em destaque. |
-| `scripts/descobrir_links.js` | Descobre os produtos de uma lista do ML e gera os links curtos usando a sua sessão ([guia](docs/DESCOBRIR_LINKS.md)). |
 | `scripts/gerar_widget.js` | Reescreve a lista `DADOS` do widget a partir do JSON extraído. |
 | `scripts/testar_widget.js` | Abre o widget, confere imagem, preço e troca de produto. |
 | `scripts/capturar_telas.js` | Gera as imagens de `docs/img/`. |

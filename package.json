@@ -8,7 +8,6 @@
     "extrair": "node scripts/extrair_destaques.js listalinks.txt data/processed/produtos.json",
     "gerar": "node scripts/gerar_widget.js",
     "testar": "node scripts/testar_widget.js",
-    "descobrir": "node scripts/descobrir_links.js",
     "capturar": "node scripts/capturar_widget.js",
     "atualizar": "npm run extrair && npm run gerar && npm run testar"
   },
