@@ -74,6 +74,17 @@ npm run capturar  # atualiza as capturas de docs/img/
 2. No editor, clique em **Exibir HTML** e cole **todo** o conteúdo de `bloggermercadolivre.js`.
 3. Publique (ou salve o gadget). O widget funciona repetido em mais de um lugar.
 
+### Atualizar o widget já publicado
+
+O widget não consulta preço em tempo real: os dados ficam gravados **dentro** de
+`bloggermercadolivre.js`, na lista `DADOS`. O Blogger também não lê o GitHub — então
+atualizar o site é rodar `npm run atualizar` e **substituir** o texto do gadget pelo
+arquivo novo, no mesmo lugar onde ele foi instalado.
+
+O passo a passo completo (onde copiar, como substituir sem duplicar o card, o que
+fazer se o preço não mudar) está em
+[`docs/ATUALIZAR_NO_BLOGGER.md`](docs/ATUALIZAR_NO_BLOGGER.md).
+
 ## Capturas
 
 ![Card do widget com badges de frete grátis, FULL e MAIS VENDIDO, título, preço e desconto](docs/img/01-card.png)
