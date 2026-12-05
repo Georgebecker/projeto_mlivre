@@ -16,7 +16,7 @@ erro na certa. Aqui a lista é a fonte; o widget é gerado a partir dela.
 
 - **Propósito** — transformar uma lista de links de afiliado em um widget pronto para o
   Blogger, com título, imagem, preço, preço anterior, desconto, loja e selos reais.
-- **Maturidade** — MVP funcional: 53 produtos extraídos, widget validado em navegador
+- **Maturidade** — MVP funcional: 117 produtos extraídos, widget validado em navegador
   real (imagem carrega, card troca, nenhum erro de console) e **publicado no site da
   [FS Imobiliária](https://www.fsimobiliaria.com/)**.
 - **O que está sendo treinado** — automação de navegador com Playwright, leitura de
@@ -98,9 +98,10 @@ npm run capturar  # atualiza as capturas de docs/img/
 
 ## Limitações conhecidas
 
-- **Sem nota de avaliação.** O card da vitrine não traz estrelas nem quantidade de
-  avaliações; o campo vai nulo e o widget esconde essa parte. Hoje a cobertura é de loja
-  em 44/53 produtos e frete grátis em 47/53.
+- **Nem todo campo vem em todo card.** O widget mostra só o que o card traz: hoje a
+  cobertura é de frete grátis em 103/117 produtos, loja em 78/117, nota em 108/117 e
+  preço anterior em 91/117. A **quantidade de avaliações** não é exibida pelo card da
+  vitrine, então esse campo vai nulo e o widget esconde essa parte.
 - **Um produto por link.** Cada link curto abre a vitrine com um item em destaque — é
   esse item que entra no card; as recomendações ao redor dele ficam de fora.
 - **Preço é foto do momento.** Rode `npm run atualizar` antes de publicar; o valor

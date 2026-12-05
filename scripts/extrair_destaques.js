@@ -78,15 +78,19 @@ function lerDestaque() {
   if (!loja) loja = null;
 
   const reviews = limpar(
-    (card.querySelector(".poly-component__reviews, .poly-reviews__rating") || {}).textContent
+    (
+      card.querySelector(
+        ".poly-component__reviews, .poly-reviews__rating, .poly-component__review-compacted"
+      ) || {}
+    ).textContent
   );
   const nota = (reviews.match(/(\d[.,]\d)/) || [])[1] || null;
   const totalAvaliacoes = (reviews.match(/\(([\d.]+)\)/) || [])[1] || null;
 
-  const freteEl = card.querySelector(".poly-component__shipping");
+  const freteEl = card.querySelector(".poly-component__shipping-v2, .poly-component__shipping");
   const freteTexto = limpar(freteEl && freteEl.textContent);
   const full = !!card.querySelector(
-    ".poly-component__shipping img[src*='full'], .poly-component__shipping [href*='full'], .poly-shipping__icon--full"
+    ".poly-component__shipping img[src*='full'], .poly-component__shipping [href*='full'], .poly-shipping-v2__item img[src*='full'], .poly-shipping-v2__item [href*='full'], .poly-shipping__icon--full"
   ) || /full/i.test(freteTexto);
 
   const imgEl = card.querySelector("img.poly-component__picture");
@@ -99,7 +103,14 @@ function lerDestaque() {
     imagem: imagem,
     preco: precoAtual,
     preco_anterior: precoAnterior && precoAnterior !== precoAtual ? precoAnterior : null,
-    desconto: limpar((card.querySelector(".poly-price__disc_label") || {}).textContent) || null,
+    desconto:
+      limpar(
+        (
+          card.querySelector(
+            ".poly-price__disc-label, .poly-price__disc_label, .andes-money-amount__discount"
+          ) || {}
+        ).textContent
+      ) || null,
     loja: loja,
     avaliacao: nota ? nota.replace(",", ".") : null,
     total_avaliacoes: totalAvaliacoes,
