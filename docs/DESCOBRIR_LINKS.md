@@ -3,6 +3,28 @@
 O `listalinks.txt` normalmente é montado à mão: abrir cada produto, clicar em
 **Compartilhar**, copiar o `meli.la/...` e colar. Este script faz esse trabalho.
 
+## Usar a sua sessão já logada (recomendado)
+
+O Chrome **não permite** que outro programa assuma uma janela já aberta: a única
+porta é o CDP (`--remote-debugging-port`), e a versão 136+ bloqueia essa porta quando
+se usa o perfil padrão. Por isso o script tem um preparador que **clona a sua sessão**
+(cookies e preferências) para um perfil próprio e abre o Chrome com ele:
+
+```powershell
+# 1. prepara o Chrome de automacao (pede para fechar o Chrome; ou use -FecharChrome)
+powershell -ExecutionPolicy Bypass -File scripts/conectar_chrome.ps1 -FecharChrome
+
+# 2. roda a descoberta anexada nesse navegador, que ja esta autenticado
+node scripts/descobrir_links.js --conectar
+```
+
+Se o painel de afiliados abrir logado, não há login a fazer. Se o preparador avisar
+que não copiou os cookies, entre uma vez naquela janela — a sessão fica salva em
+`data/raw/perfil-real`.
+
+Sem `--conectar`, o script abre um navegador próprio (`data/raw/perfil-afiliado`) e
+espera você fazer o login nele. Os dois caminhos fazem o mesmo trabalho.
+
 ## Como funciona (duas etapas)
 
 | Etapa | O que faz | Precisa de login? |
