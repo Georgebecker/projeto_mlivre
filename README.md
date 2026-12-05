@@ -1,4 +1,4 @@
-# Projeto Becker — vitrine de afiliado do Mercado Livre para o Blogger
+# Projeto Mlivre — vitrine de afiliado do Mercado Livre para o Blogger
 
 ![status](https://img.shields.io/badge/status-MVP-2ea44f)
 ![licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)

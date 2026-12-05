@@ -1,5 +1,5 @@
 ﻿{
-  "name": "projeto_becker",
+  "name": "projeto_mlivre",
   "version": "1.0.0",
   "description": "Widget de produtos do Mercado Livre para o Blogger: extrai o anuncio em destaque de cada link de afiliado e gera o card rotativo.",
   "main": "bloggermercadolivre.js",
