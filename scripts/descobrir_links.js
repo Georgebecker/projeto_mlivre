@@ -19,9 +19,6 @@ const LISTA = process.argv[2] && !process.argv[2].startsWith("--")
   ? process.argv[2]
   : "https://www.mercadolivre.com.br/social/fsimobiliaria/lists";
 const SO_LISTA = process.argv.includes("--so-lista");
-// --conectar: usa o Chrome ja aberto e autenticado (via CDP) em vez de abrir outro.
-const CONECTAR = process.argv.includes("--conectar");
-const CDP = process.env.CDP_URL || "http://127.0.0.1:9222";
 
 const PERFIL = path.join("data", "raw", "perfil-afiliado");
 const ARQ_PRODUTOS = path.join("data", "raw", "lista_produtos.json");
@@ -116,26 +113,15 @@ function registrarLink(link) {
 }
 
 (async () => {
-  let ctx;
-  let proprio = true; // true = o script abriu o navegador e pode fecha-lo
-
-  if (CONECTAR) {
-    // Usa o Chrome que ja esta aberto e logado (iniciado pelo conectar_chrome.ps1).
-    const navegador = await chromium.connectOverCDP(CDP);
-    ctx = navegador.contexts()[0];
-    proprio = false;
-    console.log(`conectado ao Chrome aberto em ${CDP}`);
-  } else {
-    fs.mkdirSync(PERFIL, { recursive: true });
-    ctx = await chromium.launchPersistentContext(PERFIL, {
-      channel: "chrome",
-      headless: false, // a janela precisa ficar visivel para voce fazer o login
-      locale: "pt-BR",
-      timezoneId: "America/Sao_Paulo",
-      viewport: null,
-      args: ["--start-maximized"],
-    });
-  }
+  fs.mkdirSync(PERFIL, { recursive: true });
+  const ctx = await chromium.launchPersistentContext(PERFIL, {
+    channel: "chrome",
+    headless: false, // a janela precisa ficar visivel para voce fazer o login
+    locale: "pt-BR",
+    timezoneId: "America/Sao_Paulo",
+    viewport: null,
+    args: ["--start-maximized"],
+  });
   const page = ctx.pages()[0] || (await ctx.newPage());
 
   // ---------- Etapa 1: descobrir os produtos da lista ----------
@@ -174,14 +160,14 @@ function registrarLink(link) {
 
   if (SO_LISTA) {
     console.log("modo --so-lista: encerrando sem gerar links.");
-    if (proprio) { await ctx.close(); } else { process.exit(0); }
+    await ctx.close();
     return;
   }
 
   // ---------- Etapa 2: gerar o link curto de cada produto ----------
   if (!(await esperarLogin(page))) {
     console.error("login nao concluido a tempo; a lista ficou salva, rode de novo quando puder entrar.");
-    if (proprio) { await ctx.close(); } else { process.exit(1); }
+    await ctx.close();
     process.exitCode = 1;
     return;
   }
@@ -217,5 +203,5 @@ function registrarLink(link) {
   }
 
   console.log(`\nresumo: ${produtos.length} produtos | ${novos} links novos | ${falhas} falhas`);
-  if (proprio) { await ctx.close(); } else { process.exit(0); }
+  await ctx.close();
 })();
